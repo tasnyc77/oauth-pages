@@ -31,4 +31,7 @@ jobs:
           persist-credentials: false
       # Report only. Add --error once the existing findings are cleared.
       - name: Scan code
-        run: semgrep scan --config p/default --metrics=off
+        # actions.lock pins each action to a commit, which this rule doesn't see
+        run: >-
+          semgrep scan --config p/default --metrics=off
+          --exclude-rule yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
