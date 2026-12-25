@@ -29,9 +29,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      # Report only. Add --error once the existing findings are cleared.
       - name: Scan code
         # actions.lock pins each action to a commit, which this rule doesn't see
         run: >-
-          semgrep scan --config p/default --metrics=off
+          semgrep scan --config p/default --metrics=off --error
           --exclude-rule yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
