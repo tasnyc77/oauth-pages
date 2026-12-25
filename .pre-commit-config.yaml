@@ -1,0 +1,9 @@
+---
+repos:
+  # Block commits that contain secrets
+-   repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+    -   id: gitleaks
+        args: ["--verbose"]
+        stages: [pre-commit]
