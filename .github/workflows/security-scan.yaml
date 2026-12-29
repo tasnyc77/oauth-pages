@@ -30,7 +30,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Scan code
-        # actions.lock pins each action to a commit, which this rule doesn't see
+        # Skipped rules:
+        # - mutable action tag: actions.lock pins each action to a commit
+        # - Renovate release age: the shorter delay in renovate.json is deliberate
         run: >-
           semgrep scan --config p/default --metrics=off --error
           --exclude-rule yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+          --exclude-rule package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age
