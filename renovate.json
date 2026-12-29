@@ -1,4 +1,36 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>tasnyc77/.github"]
+  "extends": [
+    "config:recommended"
+  ],
+  "dependencyDashboard": true,
+  "dependencyDashboardAutoclose": true,
+  "prHourlyLimit": 0,
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "*"
+      ],
+      "dependencyDashboardApproval": false
+    },
+    {
+      "groupName": "github-actions updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "minimumReleaseAge": "2 days"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.*\\.ya?ml$/",
+        "/^workflow-templates/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+GITLEAKS_VERSION:\\s*\"?(?<currentValue>v[\\d.]+)\"?"
+      ]
+    }
+  ]
 }
